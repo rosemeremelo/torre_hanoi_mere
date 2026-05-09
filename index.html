@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Torre de Hanói</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Torre de Hanói</h1>
+        <p>Mova todos os discos para a torre C</p>
+      </header>
+
+      <div class="hud">
+        <div class="stat">
+          <div class="stat-label">Movimentos</div>
+          <div class="stat-value" id="moves">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Mínimo</div>
+          <div class="stat-value" id="min-moves">31</div>
+        </div>
+        <button
+          class="btn-restart"
+          onclick="initGame()"
+          aria-label="Reiniciar jogo"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 .49-3.5" />
+          </svg>
+          Reiniciar
+        </button>
+      </div>
+
+      <div class="hint" id="hint">
+        Clique em uma torre para selecionar o disco do topo
+      </div>
+
+      <div class="arena" id="arena">
+        <div class="tower-col" id="col-0" onclick="handleTowerClick(0)">
+          <div class="tower-wrap">
+            <div class="pole"></div>
+            <div class="discs-stack" id="stack-0"></div>
+          </div>
+          <div class="tower-base-line"></div>
+          <div class="tower-label">A</div>
+        </div>
+        <div class="tower-col" id="col-1" onclick="handleTowerClick(1)">
+          <div class="tower-wrap">
+            <div class="pole"></div>
+            <div class="discs-stack" id="stack-1"></div>
+          </div>
+          <div class="tower-base-line"></div>
+          <div class="tower-label">B</div>
+        </div>
+        <div class="tower-col" id="col-2" onclick="handleTowerClick(2)">
+          <div class="tower-wrap">
+            <div class="pole"></div>
+            <div class="discs-stack" id="stack-2"></div>
+          </div>
+          <div class="tower-base-line"></div>
+          <div class="tower-label">C</div>
+        </div>
+      </div>
+
+      <div class="win-overlay" id="win-overlay">
+        <span class="win-emoji">🏆</span>
+        <div class="win-title">Parabéns!</div>
+        <p class="win-msg" id="win-msg"></p>
+        <button class="btn-play-again" onclick="initGame()">
+          Jogar Novamente
+        </button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
